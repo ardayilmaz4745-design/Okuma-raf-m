@@ -6,9 +6,6 @@ import '../widgets/bos_durum_gorunumu.dart';
 import '../widgets/raf_kitap_karti.dart';
 import 'kitap_detay_ekrani.dart';
 
-/// 4. Ekran: Rafım ekranı.
-/// Rafa eklenen kitapları, okuma durumunu (Okunacak/Okunuyor/Okundu),
-/// sayfa ilerlemesini ve boş raf durumunu yönetir.
 class RafimEkrani extends StatefulWidget {
   const RafimEkrani({
     super.key,
@@ -52,8 +49,7 @@ class _RafimEkraniState extends State<RafimEkrani> {
           ? BosDurumGorunumu(
               ikon: Icons.bookmarks_outlined,
               baslik: 'Rafınız Henüz Boş',
-              aciklama:
-                  'Okumak istediğiniz kitapları Keşfet sekmesinden inceleyip rafınıza ekleyebilirsiniz.',
+              aciklama: 'Okumak istediğiniz kitapları Keşfet sekmesinden inceleyip rafınıza ekleyebilirsiniz.',
               butonMetni: 'Kitap Keşfet',
               onButonTiklandi: widget.onKesfeteGit,
             )
@@ -80,9 +76,11 @@ class _RafimEkraniState extends State<RafimEkrani> {
                           child: FilterChip(
                             label: Text('${durum.etiket} ($sayi)'),
                             selected: _seciliFiltre == durum,
-                            selectedColor:
-                                tema.colorScheme.primary.withValues(alpha: 0.18),
-                            onSelected: (_) => setState(() => _seciliFiltre = durum),
+                            selectedColor: tema.colorScheme.primary.withValues(
+                              alpha: 0.18,
+                            ),
+                            onSelected: (_) =>
+                                setState(() => _seciliFiltre = durum),
                           ),
                         );
                       }),
@@ -98,7 +96,8 @@ class _RafimEkraniState extends State<RafimEkrani> {
                           aciklama:
                               '"${_seciliFiltre?.etiket}" durumunda henüz kitabınız bulunmuyor.',
                           butonMetni: 'Tümünü Göster',
-                          onButonTiklandi: () => setState(() => _seciliFiltre = null),
+                          onButonTiklandi: () =>
+                              setState(() => _seciliFiltre = null),
                         )
                       : ListView.builder(
                           padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
@@ -108,10 +107,16 @@ class _RafimEkraniState extends State<RafimEkrani> {
                             return RafKitapKarti(
                               kayit: kayit,
                               onDurumDegisti: (yeniDurum) {
-                                widget.onDurumGuncelle(kayit.kitap.id, yeniDurum);
+                                widget.onDurumGuncelle(
+                                  kayit.kitap.id,
+                                  yeniDurum,
+                                );
                               },
                               onSayfaDegisti: (yeniSayfa) {
-                                widget.onSayfaGuncelle(kayit.kitap.id, yeniSayfa);
+                                widget.onSayfaGuncelle(
+                                  kayit.kitap.id,
+                                  yeniSayfa,
+                                );
                               },
                               onKaldir: () {
                                 widget.onKitapKaldir(kayit.kitap);

@@ -1,4 +1,3 @@
-/// Kitabın raftaki okuma durumunu temsil eder.
 enum OkumaDurumu {
   okunacak('Okunacak'),
   okunuyor('Okunuyor'),
@@ -8,7 +7,6 @@ enum OkumaDurumu {
 
   final String etiket;
 
-  /// Saklanan dize değerinden [OkumaDurumu] üretir.
   static OkumaDurumu fromName(String? deger) {
     for (final durum in OkumaDurumu.values) {
       if (durum.name == deger || durum.etiket == deger) {
@@ -19,7 +17,6 @@ enum OkumaDurumu {
   }
 }
 
-/// Keşfet listesinde ve detay ekranında kullanılan kitap veri modeli.
 class Kitap {
   const Kitap({
     required this.id,
@@ -41,9 +38,7 @@ class Kitap {
   final String? kapakUrl;
   final int? yayinYili;
 
-  /// Hem Open Library REST API JSON yanıtını hem yerel JSON yapısını modele dönüştürür.
   factory Kitap.fromJson(Map<String, dynamic> json) {
-    // Yerel saklanan JSON biçimi kontrolü
     if (json.containsKey('baslik') && json.containsKey('yazar')) {
       return Kitap(
         id: (json['id'] ?? '').toString(),
@@ -57,7 +52,6 @@ class Kitap {
       );
     }
 
-    // Open Library Search API (search.json) biçimi
     final hamKey = (json['key'] ?? json['title'] ?? '').toString();
     final id = hamKey.replaceAll('/works/', '').trim();
     final baslik = (json['title'] ?? 'Adsız Kitap').toString().trim();
@@ -87,7 +81,9 @@ class Kitap {
     } else if (ilkCumle is String && ilkCumle.trim().isNotEmpty) {
       aciklama = ilkCumle.trim();
     } else {
-      final yilMetni = yayinYili != null ? '$yayinYili yılında yayımlanan ' : '';
+      final yilMetni = yayinYili != null
+          ? '$yayinYili yılında yayımlanan '
+          : '';
       aciklama =
           '$yazar tarafından kaleme alınan, $yilMetni$tur türündeki bu eser yaklaşık $sayfa sayfadan oluşmaktadır.';
     }
@@ -127,7 +123,9 @@ class Kitap {
     if (hamKonular is! List || hamKonular.isEmpty) return 'Roman';
     final birlesik = hamKonular.take(8).join(' ').toLowerCase();
 
-    if (birlesik.contains('science fiction') || birlesik.contains('sci-fi') || birlesik.contains('dystopia')) {
+    if (birlesik.contains('science fiction') ||
+        birlesik.contains('sci-fi') ||
+        birlesik.contains('dystopia')) {
       return 'Bilim Kurgu';
     }
     if (birlesik.contains('fantasy') || birlesik.contains('magic')) {
@@ -142,7 +140,9 @@ class Kitap {
     if (birlesik.contains('history') || birlesik.contains('historical')) {
       return 'Tarih';
     }
-    if (birlesik.contains('science') || birlesik.contains('physics') || birlesik.contains('astronomy')) {
+    if (birlesik.contains('science') ||
+        birlesik.contains('physics') ||
+        birlesik.contains('astronomy')) {
       return 'Bilim';
     }
     return 'Roman';

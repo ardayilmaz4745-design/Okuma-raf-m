@@ -4,9 +4,6 @@ import '../config/app_constants.dart';
 import '../models/kullanici_profil.dart';
 import '../services/auth_service.dart';
 
-/// 1. Ekran: Giriş / Kayıt ekranı.
-/// Form, TextFormField doğrulamaları, DropdownButton okuma hedefi,
-/// Checkbox koşul onayı ve SnackBar geri bildirimi içerir.
 class GirisKayitEkrani extends StatefulWidget {
   const GirisKayitEkrani({
     super.key,
@@ -17,18 +14,19 @@ class GirisKayitEkrani extends StatefulWidget {
 
   final ValueChanged<KullaniciProfil> onBasariliGiris;
 
-  /// Testlerde gerçek Firebase çağrısını izole edebilmek için isteğe bağlı işleyici.
   final Future<KullaniciProfil> Function({
     required String adSoyad,
     required String eposta,
     required String parola,
     required String aylikHedef,
-  })? kayitIsleyici;
+  })?
+  kayitIsleyici;
 
   final Future<KullaniciProfil> Function({
     required String eposta,
     required String parola,
-  })? girisIsleyici;
+  })?
+  girisIsleyici;
 
   @override
   State<GirisKayitEkrani> createState() => _GirisKayitEkraniState();
@@ -239,11 +237,17 @@ class _GirisKayitEkraniState extends State<GirisKayitEkrani> {
                               decoration: InputDecoration(
                                 labelText: 'Parola',
                                 hintText: 'En az 8 karakter',
-                                prefixIcon: const Icon(Icons.lock_outline_rounded),
+                                prefixIcon: const Icon(
+                                  Icons.lock_outline_rounded,
+                                ),
                                 suffixIcon: IconButton(
-                                  tooltip: _parolaGizli ? 'Parolayı göster' : 'Parolayı gizle',
+                                  tooltip: _parolaGizli
+                                      ? 'Parolayı göster'
+                                      : 'Parolayı gizle',
                                   onPressed: () {
-                                    setState(() => _parolaGizli = !_parolaGizli);
+                                    setState(
+                                      () => _parolaGizli = !_parolaGizli,
+                                    );
                                   },
                                   icon: Icon(
                                     _parolaGizli
@@ -278,7 +282,9 @@ class _GirisKayitEkraniState extends State<GirisKayitEkrani> {
                                         ? null
                                         : (yeniDeger) {
                                             if (yeniDeger != null) {
-                                              setState(() => _seciliHedef = yeniDeger);
+                                              setState(
+                                                () => _seciliHedef = yeniDeger,
+                                              );
                                             }
                                           },
                                   ),
@@ -291,7 +297,9 @@ class _GirisKayitEkraniState extends State<GirisKayitEkrani> {
                               onTap: _yukleniyor
                                   ? null
                                   : () {
-                                      setState(() => _kosullarKabul = !_kosullarKabul);
+                                      setState(
+                                        () => _kosullarKabul = !_kosullarKabul,
+                                      );
                                     },
                               child: Row(
                                 children: [
@@ -300,13 +308,18 @@ class _GirisKayitEkraniState extends State<GirisKayitEkrani> {
                                     onChanged: _yukleniyor
                                         ? null
                                         : (deger) {
-                                            setState(() => _kosullarKabul = deger ?? false);
+                                            setState(
+                                              () => _kosullarKabul =
+                                                  deger ?? false,
+                                            );
                                           },
                                   ),
                                   Expanded(
                                     child: Text(
                                       'Kullanım koşullarını ve okuma verilerimin saklanmasını kabul ediyorum.',
-                                      style: tema.textTheme.bodySmall?.copyWith(height: 1.3),
+                                      style: tema.textTheme.bodySmall?.copyWith(
+                                        height: 1.3,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -324,7 +337,11 @@ class _GirisKayitEkraniState extends State<GirisKayitEkrani> {
                                         color: Colors.white,
                                       ),
                                     )
-                                  : Text(_kayitModu ? 'Kayıt Ol ve Başla' : 'Giriş Yap'),
+                                  : Text(
+                                      _kayitModu
+                                          ? 'Kayıt Ol ve Başla'
+                                          : 'Giriş Yap',
+                                    ),
                             ),
                           ],
                         ),
@@ -357,10 +374,7 @@ class _UstBaslik extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                tema.colorScheme.primary,
-                tema.colorScheme.secondary,
-              ],
+              colors: [tema.colorScheme.primary, tema.colorScheme.secondary],
             ),
             borderRadius: BorderRadius.circular(20),
             boxShadow: [

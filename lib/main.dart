@@ -13,22 +13,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     await Firebase.initializeApp();
-  } catch (_) {
-    // google-services.json eksikse AuthService kullanıcıya açıklayıcı bilgi verir.
-  }
+  } catch (_) {}
 
   final koyuTema = await YerelDepolamaService.koyuTemaGetir();
   final aktifProfil = await AuthService.aktifOturumuGetir();
 
   runApp(
-    OkumaRafimApp(
-      baslangicKoyuTema: koyuTema,
-      baslangicProfil: aktifProfil,
-    ),
+    OkumaRafimApp(baslangicKoyuTema: koyuTema, baslangicProfil: aktifProfil),
   );
 }
 
-/// Okuma Rafım uygulamasının kök widget'ı.
 class OkumaRafimApp extends StatefulWidget {
   const OkumaRafimApp({
     super.key,

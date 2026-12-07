@@ -9,7 +9,6 @@ import 'kesfet_ekrani.dart';
 import 'profil_ayarlar_ekrani.dart';
 import 'rafim_ekrani.dart';
 
-/// Keşfet, Rafım ve Profil ekranları arasında BottomNavigationBar ile geçiş sağlayan ana kabuk.
 class AnaIskeletEkrani extends StatefulWidget {
   const AnaIskeletEkrani({
     super.key,
@@ -145,10 +144,7 @@ class _AnaIskeletEkraniState extends State<AnaIskeletEkrani> {
     ];
 
     return Scaffold(
-      body: IndexedStack(
-        index: _seciliSekme,
-        children: ekranlar,
-      ),
+      body: IndexedStack(index: _seciliSekme, children: ekranlar),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _seciliSekme,
         onTap: (indeks) => setState(() => _seciliSekme = indeks),

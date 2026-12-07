@@ -4,8 +4,6 @@ import '../models/kitap.dart';
 import '../models/raf_kaydi.dart';
 import 'kitap_kapak.dart';
 
-/// Rafım ekranında yer alan, okuma durumu ve okunan sayfa ilerlemesini
-/// anlık güncellemeye olanak tanıyan kitap kartı.
 class RafKitapKarti extends StatelessWidget {
   const RafKitapKarti({
     super.key,
@@ -65,7 +63,9 @@ class RafKitapKarti extends StatelessWidget {
                           kitap.yazar,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: tema.textTheme.bodySmall?.copyWith(fontSize: 13),
+                          style: tema.textTheme.bodySmall?.copyWith(
+                            fontSize: 13,
+                          ),
                         ),
                         const SizedBox(height: 8),
                         Container(
@@ -102,7 +102,9 @@ class RafKitapKarti extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               'Okuma Durumu',
-              style: tema.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+              style: tema.textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -123,7 +125,9 @@ class RafKitapKarti extends StatelessWidget {
               children: [
                 Text(
                   'Sayfa İlerlemesi',
-                  style: tema.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                  style: tema.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 Flexible(
                   child: Text(
@@ -143,12 +147,17 @@ class RafKitapKarti extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: kayit.ilerlemeOrani,
                 minHeight: 8,
-                backgroundColor: tema.colorScheme.primary.withValues(alpha: 0.12),
+                backgroundColor: tema.colorScheme.primary.withValues(
+                  alpha: 0.12,
+                ),
                 valueColor: AlwaysStoppedAnimation<Color>(durumRengi),
               ),
             ),
             Slider(
-              value: kayit.okunanSayfa.toDouble().clamp(0, kitap.sayfaSayisi.toDouble()),
+              value: kayit.okunanSayfa.toDouble().clamp(
+                0,
+                kitap.sayfaSayisi.toDouble(),
+              ),
               min: 0,
               max: kitap.sayfaSayisi > 0 ? kitap.sayfaSayisi.toDouble() : 1,
               divisions: kitap.sayfaSayisi > 1 ? kitap.sayfaSayisi : 1,
@@ -161,13 +170,17 @@ class RafKitapKarti extends StatelessWidget {
                 _SayfaAdimButonu(
                   etiket: '-10 sf',
                   onPressed: kayit.okunanSayfa > 0
-                      ? () => onSayfaDegisti((kayit.okunanSayfa - 10).clamp(0, kitap.sayfaSayisi))
+                      ? () => onSayfaDegisti(
+                          (kayit.okunanSayfa - 10).clamp(0, kitap.sayfaSayisi),
+                        )
                       : null,
                 ),
                 _SayfaAdimButonu(
                   etiket: '+10 sf',
                   onPressed: kayit.okunanSayfa < kitap.sayfaSayisi
-                      ? () => onSayfaDegisti((kayit.okunanSayfa + 10).clamp(0, kitap.sayfaSayisi))
+                      ? () => onSayfaDegisti(
+                          (kayit.okunanSayfa + 10).clamp(0, kitap.sayfaSayisi),
+                        )
                       : null,
                 ),
                 _SayfaAdimButonu(
@@ -197,10 +210,7 @@ class RafKitapKarti extends StatelessWidget {
 }
 
 class _SayfaAdimButonu extends StatelessWidget {
-  const _SayfaAdimButonu({
-    required this.etiket,
-    required this.onPressed,
-  });
+  const _SayfaAdimButonu({required this.etiket, required this.onPressed});
 
   final String etiket;
   final VoidCallback? onPressed;
@@ -214,7 +224,10 @@ class _SayfaAdimButonu extends StatelessWidget {
         minimumSize: const Size(0, 34),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
-      child: Text(etiket, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Text(
+        etiket,
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+      ),
     );
   }
 }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/kitap.dart';
 import 'kitap_kapak.dart';
 
-/// Keşfet listesinde ve ızgarasında gösterilen duyarlı kitap kartı.
 class KitapKarti extends StatelessWidget {
   const KitapKarti({
     super.key,
@@ -87,7 +86,9 @@ class KitapKarti extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: tema.colorScheme.primary.withValues(alpha: 0.12),
+                            color: tema.colorScheme.primary.withValues(
+                              alpha: 0.12,
+                            ),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(

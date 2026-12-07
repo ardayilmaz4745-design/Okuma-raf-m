@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Kullanıcının aylık okuma hedefine göre ilerleme durumunu gösteren kart.
 class AylikHedefKarti extends StatelessWidget {
   const AylikHedefKarti({
     super.key,
@@ -40,9 +39,13 @@ class AylikHedefKarti extends StatelessWidget {
                     CircularProgressIndicator(
                       value: oran,
                       strokeWidth: 7,
-                      backgroundColor: tema.colorScheme.primary.withValues(alpha: 0.14),
+                      backgroundColor: tema.colorScheme.primary.withValues(
+                        alpha: 0.14,
+                      ),
                       valueColor: AlwaysStoppedAnimation<Color>(
-                        oran >= 1.0 ? tema.colorScheme.tertiary : tema.colorScheme.primary,
+                        oran >= 1.0
+                            ? tema.colorScheme.tertiary
+                            : tema.colorScheme.primary,
                       ),
                     ),
                     Center(
@@ -86,10 +89,7 @@ class AylikHedefKarti extends StatelessWidget {
                 ),
               ),
               if (onDetayTiklandi != null)
-                Icon(
-                  Icons.bar_chart_rounded,
-                  color: tema.colorScheme.primary,
-                ),
+                Icon(Icons.bar_chart_rounded, color: tema.colorScheme.primary),
             ],
           ),
         ),

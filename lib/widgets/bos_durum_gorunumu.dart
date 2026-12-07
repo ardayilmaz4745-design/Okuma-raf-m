@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Raf boşken, arama sonucu bulunamadığında veya hata durumunda gösterilen
-/// bilgilendirici durum bileşeni.
 class BosDurumGorunumu extends StatelessWidget {
   const BosDurumGorunumu({
     super.key,
@@ -36,11 +34,7 @@ class BosDurumGorunumu extends StatelessWidget {
                   color: tema.colorScheme.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  ikon,
-                  size: 48,
-                  color: tema.colorScheme.primary,
-                ),
+                child: Icon(ikon, size: 48, color: tema.colorScheme.primary),
               ),
               const SizedBox(height: 18),
               Text(
@@ -64,7 +58,10 @@ class BosDurumGorunumu extends StatelessWidget {
                   icon: const Icon(Icons.refresh_rounded),
                   label: Text(butonMetni!),
                   style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

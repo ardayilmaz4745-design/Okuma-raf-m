@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Kitap kapağını ağ URL'sinden gösterir; görsel yoksa veya yüklenemezse
-/// kitap başlığıyla uyumlu özgün bir kapak tasarımı sunar.
 class KitapKapak extends StatelessWidget {
   const KitapKapak({
     super.key,

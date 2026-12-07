@@ -7,9 +7,6 @@ import '../models/raf_kaydi.dart';
 import '../widgets/aylik_hedef_karti.dart';
 import 'okuma_istatistikleri_ekrani.dart';
 
-/// 5. Ekran: Profil / Ayarlar ekranı.
-/// Kullanıcı bilgilerini, öğrenci adı/numarasını, toplam okunan kitap sayısını,
-/// koyu tema anahtarını (Switch) ve çıkış butonunu içerir.
 class ProfilAyarlarEkrani extends StatelessWidget {
   const ProfilAyarlarEkrani({
     super.key,
@@ -29,15 +26,16 @@ class ProfilAyarlarEkrani extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final okunanKitapSayisi =
-        rafKayitlari.where((k) => k.durum == OkumaDurumu.okundu).length;
-    final okunanToplamSayfa =
-        rafKayitlari.fold<int>(0, (toplam, k) => toplam + k.okunanSayfa);
+    final okunanKitapSayisi = rafKayitlari
+        .where((k) => k.durum == OkumaDurumu.okundu)
+        .length;
+    final okunanToplamSayfa = rafKayitlari.fold<int>(
+      0,
+      (toplam, k) => toplam + k.okunanSayfa,
+    );
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profil ve Ayarlar'),
-      ),
+      appBar: AppBar(title: const Text('Profil ve Ayarlar')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Center(
@@ -86,7 +84,9 @@ class ProfilAyarlarEkrani extends StatelessWidget {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: tema.colorScheme.secondary.withValues(alpha: 0.16),
+                                  color: tema.colorScheme.secondary.withValues(
+                                    alpha: 0.16,
+                                  ),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
@@ -153,7 +153,9 @@ class ProfilAyarlarEkrani extends StatelessWidget {
                           color: tema.colorScheme.primary,
                         ),
                         title: const Text('Okuma İstatistikleri'),
-                        subtitle: const Text('Aylık hedef ve tür dağılımını görüntüle'),
+                        subtitle: const Text(
+                          'Aylık hedef ve tür dağılımını görüntüle',
+                        ),
                         trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () {
                           Navigator.push<void>(
@@ -170,11 +172,17 @@ class ProfilAyarlarEkrani extends StatelessWidget {
                       const Divider(height: 1),
                       SwitchListTile(
                         secondary: Icon(
-                          koyuTema ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                          koyuTema
+                              ? Icons.dark_mode_rounded
+                              : Icons.light_mode_rounded,
                           color: tema.colorScheme.secondary,
                         ),
                         title: const Text('Koyu Tema'),
-                        subtitle: Text(koyuTema ? 'Koyu görünüm etkin' : 'Açık görünüm etkin'),
+                        subtitle: Text(
+                          koyuTema
+                              ? 'Koyu görünüm etkin'
+                              : 'Açık görünüm etkin',
+                        ),
                         value: koyuTema,
                         onChanged: onTemaDegistir,
                       ),
@@ -241,7 +249,10 @@ class ProfilAyarlarEkrani extends StatelessWidget {
                       await onCikisYap();
                     }
                   },
-                  icon: Icon(Icons.logout_rounded, color: tema.colorScheme.error),
+                  icon: Icon(
+                    Icons.logout_rounded,
+                    color: tema.colorScheme.error,
+                  ),
                   label: Text(
                     'Çıkış Yap',
                     style: TextStyle(
@@ -251,7 +262,9 @@ class ProfilAyarlarEkrani extends StatelessWidget {
                   ),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 48),
-                    side: BorderSide(color: tema.colorScheme.error.withValues(alpha: 0.5)),
+                    side: BorderSide(
+                      color: tema.colorScheme.error.withValues(alpha: 0.5),
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -293,7 +306,9 @@ class _OzetKutu extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               deger,
-              style: tema.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+              style: tema.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
             const SizedBox(height: 2),
             Text(baslik, style: tema.textTheme.bodySmall),

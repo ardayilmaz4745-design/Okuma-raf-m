@@ -3,9 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/kitap.dart';
 import '../widgets/kitap_kapak.dart';
 
-/// 3. Ekran: Kitap Detay ekranı.
-/// Navigator.push ile gelen [Kitap] nesnesinin tüm ayrıntılarını gösterir
-/// ve "Rafıma Ekle" durumunu StatefulWidget + setState ile anında günceller.
 class KitapDetayEkrani extends StatefulWidget {
   const KitapDetayEkrani({
     super.key,
@@ -117,7 +114,10 @@ class _KitapDetayEkraniState extends State<KitapDetayEkrani> {
                               ),
                               const SizedBox(width: 18),
                               Expanded(
-                                child: _KitapUstBilgi(kitap: kitap, ortali: false),
+                                child: _KitapUstBilgi(
+                                  kitap: kitap,
+                                  ortali: false,
+                                ),
                               ),
                             ],
                           );
@@ -141,7 +141,9 @@ class _KitapDetayEkraniState extends State<KitapDetayEkrani> {
                           const SizedBox(height: 10),
                           Text(
                             kitap.aciklama,
-                            style: tema.textTheme.bodyMedium?.copyWith(height: 1.55),
+                            style: tema.textTheme.bodyMedium?.copyWith(
+                              height: 1.55,
+                            ),
                           ),
                         ],
                       ),
@@ -151,7 +153,9 @@ class _KitapDetayEkraniState extends State<KitapDetayEkrani> {
                   ElevatedButton.icon(
                     onPressed: _rafDurumunuDegistir,
                     icon: Icon(
-                      _raftaMi ? Icons.bookmark_remove_rounded : Icons.bookmark_add_rounded,
+                      _raftaMi
+                          ? Icons.bookmark_remove_rounded
+                          : Icons.bookmark_add_rounded,
                     ),
                     label: Text(_raftaMi ? 'Rafımdan Çıkar' : 'Rafıma Ekle'),
                     style: _raftaMi
@@ -172,10 +176,7 @@ class _KitapDetayEkraniState extends State<KitapDetayEkrani> {
 }
 
 class _KitapUstBilgi extends StatelessWidget {
-  const _KitapUstBilgi({
-    required this.kitap,
-    required this.ortali,
-  });
+  const _KitapUstBilgi({required this.kitap, required this.ortali});
 
   final Kitap kitap;
   final bool ortali;
@@ -183,7 +184,9 @@ class _KitapUstBilgi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final hizalama = ortali ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final hizalama = ortali
+        ? CrossAxisAlignment.center
+        : CrossAxisAlignment.start;
     final metinHizasi = ortali ? TextAlign.center : TextAlign.start;
 
     return Column(
@@ -209,10 +212,7 @@ class _KitapUstBilgi extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _BilgiRozeti(
-              ikon: Icons.category_outlined,
-              etiket: kitap.tur,
-            ),
+            _BilgiRozeti(ikon: Icons.category_outlined, etiket: kitap.tur),
             _BilgiRozeti(
               ikon: Icons.menu_book_outlined,
               etiket: '${kitap.sayfaSayisi} sayfa',
@@ -230,10 +230,7 @@ class _KitapUstBilgi extends StatelessWidget {
 }
 
 class _BilgiRozeti extends StatelessWidget {
-  const _BilgiRozeti({
-    required this.ikon,
-    required this.etiket,
-  });
+  const _BilgiRozeti({required this.ikon, required this.etiket});
 
   final IconData ikon;
   final String etiket;

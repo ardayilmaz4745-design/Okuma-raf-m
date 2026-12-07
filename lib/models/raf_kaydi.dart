@@ -1,6 +1,5 @@
 import 'kitap.dart';
 
-/// Kullanıcının rafına eklediği kitabın okuma durumunu ve sayfa ilerlemesini tutar.
 class RafKaydi {
   const RafKaydi({
     required this.kitap,
@@ -14,13 +13,11 @@ class RafKaydi {
   final int okunanSayfa;
   final DateTime eklenmeTarihi;
 
-  /// 0.0 ile 1.0 arasında okuma ilerleme oranı.
   double get ilerlemeOrani {
     if (kitap.sayfaSayisi <= 0) return 0.0;
     return (okunanSayfa / kitap.sayfaSayisi).clamp(0.0, 1.0);
   }
 
-  /// Yüzde olarak okuma ilerlemesi (0-100).
   int get ilerlemeYuzdesi => (ilerlemeOrani * 100).round();
 
   RafKaydi copyWith({
@@ -38,7 +35,8 @@ class RafKaydi {
   }
 
   factory RafKaydi.fromJson(Map<String, dynamic> json) {
-    final kitapJson = json['kitap'] as Map<String, dynamic>? ?? <String, dynamic>{};
+    final kitapJson =
+        json['kitap'] as Map<String, dynamic>? ?? <String, dynamic>{};
     final kitap = Kitap.fromJson(kitapJson);
     final okunan = json['okunanSayfa'] is int ? json['okunanSayfa'] as int : 0;
 
@@ -46,7 +44,9 @@ class RafKaydi {
       kitap: kitap,
       durum: OkumaDurumu.fromName(json['durum']?.toString()),
       okunanSayfa: okunan.clamp(0, kitap.sayfaSayisi),
-      eklenmeTarihi: DateTime.tryParse(json['eklenmeTarihi']?.toString() ?? '') ?? DateTime.now(),
+      eklenmeTarihi:
+          DateTime.tryParse(json['eklenmeTarihi']?.toString() ?? '') ??
+          DateTime.now(),
     );
   }
 

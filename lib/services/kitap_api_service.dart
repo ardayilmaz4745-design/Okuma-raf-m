@@ -7,7 +7,6 @@ import 'package:http/http.dart' as http;
 import '../config/app_constants.dart';
 import '../models/kitap.dart';
 
-/// Uzak API istekleri sırasında oluşan hataları anlaşılır Türkçe mesajlarla taşır.
 class KitapApiHatasi implements Exception {
   const KitapApiHatasi(this.mesaj);
 
@@ -17,7 +16,6 @@ class KitapApiHatasi implements Exception {
   String toString() => mesaj;
 }
 
-/// Open Library REST API üzerinden kitap verilerini GET isteğiyle çeken servis.
 class KitapApiService {
   KitapApiService({http.Client? client}) : _client = client ?? http.Client();
 
@@ -26,19 +24,19 @@ class KitapApiService {
   static const String _alanlar =
       'key,title,author_name,first_publish_year,number_of_pages_median,subject,cover_i,first_sentence';
 
-  /// Uzak API'den kitap listesini çeker ve [Kitap.fromJson] ile dönüştürür.
   Future<List<Kitap>> kitaplariGetir({String? aramaSorgusu}) async {
     final temizSorgu = aramaSorgusu?.trim() ?? '';
-    final uri = Uri.parse('${AppConstants.openLibraryBaseUrl}/search.json').replace(
-      queryParameters: {
-        'q': temizSorgu.isEmpty
-            ? 'subject:fiction OR subject:classic OR subject:science_fiction OR subject:history OR subject:philosophy'
-            : temizSorgu,
-        'sort': 'readinglog',
-        'limit': '30',
-        'fields': _alanlar,
-      },
-    );
+    final uri = Uri.parse('${AppConstants.openLibraryBaseUrl}/search.json')
+        .replace(
+          queryParameters: {
+            'q': temizSorgu.isEmpty
+                ? 'subject:fiction OR subject:classic OR subject:science_fiction OR subject:history OR subject:philosophy'
+                : temizSorgu,
+            'sort': 'readinglog',
+            'limit': '30',
+            'fields': _alanlar,
+          },
+        );
 
     try {
       final yanit = await _client
@@ -59,7 +57,9 @@ class KitapApiService {
 
       final cozumlenmis = jsonDecode(utf8.decode(yanit.bodyBytes));
       if (cozumlenmis is! Map<String, dynamic>) {
-        throw const KitapApiHatasi('Sunucudan gelen kitap verisi beklenmeyen biçimde.');
+        throw const KitapApiHatasi(
+          'Sunucudan gelen kitap verisi beklenmeyen biçimde.',
+        );
       }
 
       final belgeler = cozumlenmis['docs'];

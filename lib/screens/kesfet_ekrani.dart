@@ -7,8 +7,6 @@ import '../widgets/bos_durum_gorunumu.dart';
 import '../widgets/kitap_karti.dart';
 import 'kitap_detay_ekrani.dart';
 
-/// 2. Ekran: Keşfet (Ana Sayfa).
-/// Uzak API'den gelen kitap listesini başlık/yazar araması ve tür filtresiyle sunar.
 class KesfetEkrani extends StatefulWidget {
   const KesfetEkrani({
     super.key,
@@ -74,7 +72,8 @@ class _KesfetEkraniState extends State<KesfetEkrani> {
     final sorgu = _aramaMetni.trim().toLowerCase();
     return _tumKitaplar.where((kitap) {
       final turEslesiyor = _seciliTur == 'Tümü' || kitap.tur == _seciliTur;
-      final aramaEslesiyor = sorgu.isEmpty ||
+      final aramaEslesiyor =
+          sorgu.isEmpty ||
           kitap.baslik.toLowerCase().contains(sorgu) ||
           kitap.yazar.toLowerCase().contains(sorgu);
       return turEslesiyor && aramaEslesiyor;
@@ -173,16 +172,16 @@ class _KesfetEkraniState extends State<KesfetEkrani> {
                   label: Text(tur),
                   selected: secili,
                   onSelected: (_) => setState(() => _seciliTur = tur),
-                  selectedColor: tema.colorScheme.primary.withValues(alpha: 0.18),
+                  selectedColor: tema.colorScheme.primary.withValues(
+                    alpha: 0.18,
+                  ),
                   checkmarkColor: tema.colorScheme.primary,
                 );
               },
             ),
           ),
           const SizedBox(height: 8),
-          Expanded(
-            child: _govdeOlustur(liste),
-          ),
+          Expanded(child: _govdeOlustur(liste)),
         ],
       ),
     );
@@ -219,8 +218,7 @@ class _KesfetEkraniState extends State<KesfetEkrani> {
       return BosDurumGorunumu(
         ikon: Icons.search_off_rounded,
         baslik: 'Sonuç Bulunamadı',
-        aciklama:
-            'Arama veya tür filtrenize uygun kitap bulunamadı. Farklı bir anahtar kelime deneyebilir ya da filtreleri temizleyebilirsiniz.',
+        aciklama: 'Arama veya tür filtrenize uygun kitap bulunamadı. Farklı bir anahtar kelime deneyebilir ya da filtreleri temizleyebilirsiniz.',
         butonMetni: 'Filtreleri Temizle',
         onButonTiklandi: _filtreleriTemizle,
       );

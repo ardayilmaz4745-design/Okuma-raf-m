@@ -6,7 +6,6 @@ import '../config/app_constants.dart';
 import '../models/kullanici_profil.dart';
 import 'yerel_depolama_service.dart';
 
-/// Kimlik doğrulama ve kullanıcı profili işlemlerinde oluşan hatalar.
 class KimlikHatasi implements Exception {
   const KimlikHatasi(this.mesaj);
 
@@ -16,13 +15,11 @@ class KimlikHatasi implements Exception {
   String toString() => mesaj;
 }
 
-/// Firebase Authentication ve Cloud Firestore tabanlı kullanıcı yönetim servisi.
 class AuthService {
   AuthService._();
 
   static bool get firebaseHazir => Firebase.apps.isNotEmpty;
 
-  /// Uygulama açılışında aktif oturum varsa profil bilgisini döndürür.
   static Future<KullaniciProfil?> aktifOturumuGetir() async {
     final yerelProfil = await YerelDepolamaService.kullaniciProfilGetir();
     if (!firebaseHazir) {
@@ -43,7 +40,6 @@ class AuthService {
     return firestoreProfil;
   }
 
-  /// Firebase Authentication ile yeni kullanıcı oluşturur ve profili Firestore'a yazar.
   static Future<KullaniciProfil> kayitOl({
     required String adSoyad,
     required String eposta,
@@ -51,9 +47,25 @@ class AuthService {
     required String aylikHedef,
   }) async {
     if (!firebaseHazir) {
-      throw const KimlikHatasi(
-        'Firebase yapılandırması (google-services.json) henüz eklenmemiş.',
+      final temizEposta = eposta.trim().toLowerCase();
+      final mevcutlar = await YerelDepolamaService.yerelHesaplariGetir();
+      if (mevcutlar.containsKey(temizEposta)) {
+        throw const KimlikHatasi(
+          'Bu e-posta adresi ile daha önce kayıt olunmuş.',
+        );
+      }
+      final profil = KullaniciProfil(
+        uid: 'yerel_${DateTime.now().millisecondsSinceEpoch}',
+        adSoyad: adSoyad.trim(),
+        eposta: eposta.trim(),
+        aylikHedef: aylikHedef,
       );
+      await YerelDepolamaService.yerelHesapKaydet(
+        profil: profil,
+        parola: parola,
+      );
+      await YerelDepolamaService.kullaniciProfilKaydet(profil);
+      return profil;
     }
 
     try {
@@ -82,19 +94,28 @@ class AuthService {
     } on FirebaseAuthException catch (e) {
       throw KimlikHatasi(_firebaseHataMesaji(e));
     } on FirebaseException catch (e) {
-      throw KimlikHatasi('Veritabanı kaydı sırasında hata oluştu: ${e.message ?? e.code}');
+      throw KimlikHatasi(
+        'Veritabanı kaydı sırasında hata oluştu: ${e.message ?? e.code}',
+      );
     }
   }
 
-  /// Firebase Authentication ile mevcut kullanıcı girişini gerçekleştirir.
   static Future<KullaniciProfil> girisYap({
     required String eposta,
     required String parola,
   }) async {
     if (!firebaseHazir) {
-      throw const KimlikHatasi(
-        'Firebase yapılandırması (google-services.json) henüz eklenmemiş.',
+      final temizEposta = eposta.trim().toLowerCase();
+      final hesaplar = await YerelDepolamaService.yerelHesaplariGetir();
+      final kayit = hesaplar[temizEposta];
+      if (kayit is! Map<String, dynamic> || kayit['parola'] != parola) {
+        throw const KimlikHatasi('E-posta adresi veya parola hatalı.');
+      }
+      final profil = KullaniciProfil.fromJson(
+        kayit['profil'] as Map<String, dynamic>? ?? <String, dynamic>{},
       );
+      await YerelDepolamaService.kullaniciProfilKaydet(profil);
+      return profil;
     }
 
     try {
@@ -116,7 +137,6 @@ class AuthService {
     }
   }
 
-  /// Oturumu sonlandırır.
   static Future<void> cikisYap() async {
     if (firebaseHazir) {
       await FirebaseAuth.instance.signOut();
@@ -130,12 +150,10 @@ class AuthService {
           .collection('kullanicilar')
           .doc(profil.uid)
           .set({
-        ...profil.toJson(),
-        'kayitTarihi': FieldValue.serverTimestamp(),
-      });
-    } catch (_) {
-      // Firestore henüz etkinleştirilmemişse Auth kaydı yine de başarılı sayılır.
-    }
+            ...profil.toJson(),
+            'kayitTarihi': FieldValue.serverTimestamp(),
+          });
+    } catch (_) {}
   }
 
   static Future<KullaniciProfil> _firestoreProfilOku(User user) async {
@@ -148,9 +166,7 @@ class AuthService {
       if (belge.exists && belge.data() != null) {
         return KullaniciProfil.fromJson(belge.data()!);
       }
-    } catch (_) {
-      // Firestore erişilemezse Auth bilgilerine geri düşer.
-    }
+    } catch (_) {}
 
     return KullaniciProfil(
       uid: user.uid,

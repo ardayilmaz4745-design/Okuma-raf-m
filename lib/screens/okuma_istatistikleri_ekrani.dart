@@ -5,8 +5,6 @@ import '../models/kullanici_profil.dart';
 import '../models/raf_kaydi.dart';
 import '../widgets/aylik_hedef_karti.dart';
 
-/// +2 Artı Puan Ekranı: Okuma İstatistikleri Ekranı.
-/// Aylık hedefe ilerleme göstergesi, durum dağılımı ve tür özetini sunar.
 class OkumaIstatistikleriEkrani extends StatelessWidget {
   const OkumaIstatistikleriEkrani({
     super.key,
@@ -20,17 +18,24 @@ class OkumaIstatistikleriEkrani extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final okunacakSayisi =
-        rafKayitlari.where((k) => k.durum == OkumaDurumu.okunacak).length;
-    final okunuyorSayisi =
-        rafKayitlari.where((k) => k.durum == OkumaDurumu.okunuyor).length;
-    final okunduSayisi =
-        rafKayitlari.where((k) => k.durum == OkumaDurumu.okundu).length;
+    final okunacakSayisi = rafKayitlari
+        .where((k) => k.durum == OkumaDurumu.okunacak)
+        .length;
+    final okunuyorSayisi = rafKayitlari
+        .where((k) => k.durum == OkumaDurumu.okunuyor)
+        .length;
+    final okunduSayisi = rafKayitlari
+        .where((k) => k.durum == OkumaDurumu.okundu)
+        .length;
 
-    final toplamOkunanSayfa =
-        rafKayitlari.fold<int>(0, (t, k) => t + k.okunanSayfa);
-    final toplamHedefSayfa =
-        rafKayitlari.fold<int>(0, (t, k) => t + k.kitap.sayfaSayisi);
+    final toplamOkunanSayfa = rafKayitlari.fold<int>(
+      0,
+      (t, k) => t + k.okunanSayfa,
+    );
+    final toplamHedefSayfa = rafKayitlari.fold<int>(
+      0,
+      (t, k) => t + k.kitap.sayfaSayisi,
+    );
 
     final turDagilimi = <String, int>{};
     for (final kayit in rafKayitlari) {
@@ -38,9 +43,7 @@ class OkumaIstatistikleriEkrani extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Okuma İstatistikleri'),
-      ),
+      appBar: AppBar(title: const Text('Okuma İstatistikleri')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Center(
@@ -162,8 +165,8 @@ class OkumaIstatistikleriEkrani extends StatelessWidget {
                             children: turDagilimi.entries.map((girdi) {
                               return Chip(
                                 label: Text('${girdi.key}: ${girdi.value}'),
-                                backgroundColor:
-                                    tema.colorScheme.primary.withValues(alpha: 0.1),
+                                backgroundColor: tema.colorScheme.primary
+                                    .withValues(alpha: 0.1),
                               );
                             }).toList(),
                           ),

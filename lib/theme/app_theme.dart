@@ -1,32 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// "Sıcak Kütüphane" renk paleti ve yazı tipi ailesiyle uygulamaya özgü tema.
 class AppTheme {
   AppTheme._();
 
-  // Açık tema renkleri
-  static const Color acikAnaRenk = Color(0xFFB5482C); // Sıcak Kiremit
-  static const Color acikIkincilRenk = Color(0xFFC98A2B); // Antik Altın
-  static const Color acikBasariRenk = Color(0xFF4B6B53); // Adaçayı Yeşili
-  static const Color acikArkaPlan = Color(0xFFFAF6F0); // Sıcak Parşömen
-  static const Color acikKartYuzeyi = Color(0xFFFFFDF9); // Krem Kart
-  static const Color acikMetin = Color(0xFF2B1E17); // Koyu Kahve
-  static const Color acikIkincilMetin = Color(0xFF6E5A4F); // Yumuşak Kahve
+  static const Color acikAnaRenk = Color(0xFFB5482C);
+  static const Color acikIkincilRenk = Color(0xFFC98A2B);
+  static const Color acikBasariRenk = Color(0xFF4B6B53);
+  static const Color acikArkaPlan = Color(0xFFFAF6F0);
+  static const Color acikKartYuzeyi = Color(0xFFFFFDF9);
+  static const Color acikMetin = Color(0xFF2B1E17);
+  static const Color acikIkincilMetin = Color(0xFF6E5A4F);
 
-  // Koyu tema renkleri
-  static const Color koyuAnaRenk = Color(0xFFE07356); // Açık Kiremit
-  static const Color koyuIkincilRenk = Color(0xFFE2AC4F); // Sıcak Altın
-  static const Color koyuBasariRenk = Color(0xFF7EA888); // Açık Adaçayı
-  static const Color koyuArkaPlan = Color(0xFF1A130F); // Koyu Espresso
-  static const Color koyuKartYuzeyi = Color(0xFF261D17); // Koyu Ahşap
-  static const Color koyuMetin = Color(0xFFF4ECE2); // Krem Beyazı
-  static const Color koyuIkincilMetin = Color(0xFFBBA99B); // Açık Toprak
+  static const Color koyuAnaRenk = Color(0xFFE07356);
+  static const Color koyuIkincilRenk = Color(0xFFE2AC4F);
+  static const Color koyuBasariRenk = Color(0xFF7EA888);
+  static const Color koyuArkaPlan = Color(0xFF1A130F);
+  static const Color koyuKartYuzeyi = Color(0xFF261D17);
+  static const Color koyuMetin = Color(0xFFF4ECE2);
+  static const Color koyuIkincilMetin = Color(0xFFBBA99B);
 
-  static TextTheme _yaziTipiOlustur(TextTheme temel, Color anaMetin, Color ikincilMetin) {
+  static TextTheme _yaziTipiOlustur(
+    TextTheme temel,
+    Color anaMetin,
+    Color ikincilMetin,
+  ) {
     final govdeFont = GoogleFonts.nunito().fontFamily;
-    final govdeKalinFont = GoogleFonts.nunito(fontWeight: FontWeight.w700).fontFamily;
-    final baslikFont = GoogleFonts.merriweather(fontWeight: FontWeight.w700).fontFamily;
+    final govdeKalinFont = GoogleFonts.nunito(fontWeight: FontWeight.w700)
+        .fontFamily;
+    final baslikFont = GoogleFonts.merriweather(fontWeight: FontWeight.w700)
+        .fontFamily;
 
     final govde = temel.apply(
       fontFamily: govdeFont,
@@ -71,14 +74,20 @@ class AppTheme {
       onSurface: acikMetin,
     );
 
-    final baslikFont = GoogleFonts.merriweather(fontWeight: FontWeight.w700).fontFamily;
-    final butonFont = GoogleFonts.nunito(fontWeight: FontWeight.w700).fontFamily;
+    final baslikFont = GoogleFonts.merriweather(fontWeight: FontWeight.w700)
+        .fontFamily;
+    final butonFont = GoogleFonts.nunito(fontWeight: FontWeight.w700)
+        .fontFamily;
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: renkSemasi,
       scaffoldBackgroundColor: acikArkaPlan,
-      textTheme: _yaziTipiOlustur(ThemeData.light().textTheme, acikMetin, acikIkincilMetin),
+      textTheme: _yaziTipiOlustur(
+        ThemeData.light().textTheme,
+        acikMetin,
+        acikIkincilMetin,
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: acikArkaPlan,
         foregroundColor: acikMetin,
@@ -104,7 +113,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: acikKartYuzeyi,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: acikMetin.withValues(alpha: 0.16)),
@@ -127,7 +139,9 @@ class AppTheme {
           backgroundColor: acikAnaRenk,
           foregroundColor: Colors.white,
           minimumSize: const Size(double.infinity, 50),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: TextStyle(
             fontFamily: butonFont,
             fontSize: 16,
@@ -160,14 +174,20 @@ class AppTheme {
       onSurface: koyuMetin,
     );
 
-    final baslikFont = GoogleFonts.merriweather(fontWeight: FontWeight.w700).fontFamily;
-    final butonFont = GoogleFonts.nunito(fontWeight: FontWeight.w700).fontFamily;
+    final baslikFont = GoogleFonts.merriweather(fontWeight: FontWeight.w700)
+        .fontFamily;
+    final butonFont = GoogleFonts.nunito(fontWeight: FontWeight.w700)
+        .fontFamily;
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: renkSemasi,
       scaffoldBackgroundColor: koyuArkaPlan,
-      textTheme: _yaziTipiOlustur(ThemeData.dark().textTheme, koyuMetin, koyuIkincilMetin),
+      textTheme: _yaziTipiOlustur(
+        ThemeData.dark().textTheme,
+        koyuMetin,
+        koyuIkincilMetin,
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: koyuArkaPlan,
         foregroundColor: koyuMetin,
@@ -193,7 +213,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: koyuKartYuzeyi,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: koyuMetin.withValues(alpha: 0.16)),
@@ -212,7 +235,9 @@ class AppTheme {
           backgroundColor: koyuAnaRenk,
           foregroundColor: koyuArkaPlan,
           minimumSize: const Size(double.infinity, 50),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: TextStyle(
             fontFamily: butonFont,
             fontSize: 16,

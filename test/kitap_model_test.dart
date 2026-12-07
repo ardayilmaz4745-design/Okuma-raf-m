@@ -5,39 +5,50 @@ import 'package:okuma_rafim/models/raf_kaydi.dart';
 
 void main() {
   group('Kitap modeli birim testleri', () {
-    test('Open Library JSON verisini doğru şekilde Kitap nesnesine dönüştürür', () {
-      final json = {
-        'key': '/works/OL12345W',
-        'title': 'Dune',
-        'author_name': ['Frank Herbert'],
-        'first_publish_year': 1965,
-        'number_of_pages_median': 412,
-        'subject': ['Science Fiction', 'Classic'],
-        'cover_i': 987654,
-        'first_sentence': ['A beginning is the time for taking the most delicate care.'],
-      };
+    test(
+      'Open Library JSON verisini doğru şekilde Kitap nesnesine dönüştürür',
+      () {
+        final json = {
+          'key': '/works/OL12345W',
+          'title': 'Dune',
+          'author_name': ['Frank Herbert'],
+          'first_publish_year': 1965,
+          'number_of_pages_median': 412,
+          'subject': ['Science Fiction', 'Classic'],
+          'cover_i': 987654,
+          'first_sentence': [
+            'A beginning is the time for taking the most delicate care.',
+          ],
+        };
 
-      final kitap = Kitap.fromJson(json);
+        final kitap = Kitap.fromJson(json);
 
-      expect(kitap.id, 'OL12345W');
-      expect(kitap.baslik, 'Dune');
-      expect(kitap.yazar, 'Frank Herbert');
-      expect(kitap.tur, 'Bilim Kurgu');
-      expect(kitap.sayfaSayisi, 412);
-      expect(kitap.yayinYili, 1965);
-      expect(kitap.kapakUrl, 'https://covers.openlibrary.org/b/id/987654-M.jpg');
-      expect(kitap.aciklama, contains('beginning'));
-    });
+        expect(kitap.id, 'OL12345W');
+        expect(kitap.baslik, 'Dune');
+        expect(kitap.yazar, 'Frank Herbert');
+        expect(kitap.tur, 'Bilim Kurgu');
+        expect(kitap.sayfaSayisi, 412);
+        expect(kitap.yayinYili, 1965);
+        expect(
+          kitap.kapakUrl,
+          'https://covers.openlibrary.org/b/id/987654-M.jpg',
+        );
+        expect(kitap.aciklama, contains('beginning'));
+      },
+    );
 
-    test('Eksik Open Library alanlarında güvenli varsayılan değerler kullanır', () {
-      final kitap = Kitap.fromJson({'title': 'Adsız Eser'});
+    test(
+      'Eksik Open Library alanlarında güvenli varsayılan değerler kullanır',
+      () {
+        final kitap = Kitap.fromJson({'title': 'Adsız Eser'});
 
-      expect(kitap.baslik, 'Adsız Eser');
-      expect(kitap.yazar, 'Bilinmeyen Yazar');
-      expect(kitap.sayfaSayisi, 240);
-      expect(kitap.tur, 'Roman');
-      expect(kitap.kapakUrl, isNull);
-    });
+        expect(kitap.baslik, 'Adsız Eser');
+        expect(kitap.yazar, 'Bilinmeyen Yazar');
+        expect(kitap.sayfaSayisi, 240);
+        expect(kitap.tur, 'Roman');
+        expect(kitap.kapakUrl, isNull);
+      },
+    );
   });
 
   group('RafKaydi ve hedef hesaplama testleri', () {

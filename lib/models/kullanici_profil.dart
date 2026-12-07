@@ -1,6 +1,5 @@
 import '../config/app_constants.dart';
 
-/// Kayıtlı kullanıcının profil ve okuma hedefi bilgilerini tutar.
 class KullaniciProfil {
   const KullaniciProfil({
     required this.uid,
@@ -35,7 +34,9 @@ class KullaniciProfil {
       uid: (json['uid'] ?? '').toString(),
       adSoyad: (json['adSoyad'] ?? 'Okuyucu').toString(),
       eposta: (json['eposta'] ?? '').toString(),
-      aylikHedef: (json['aylikHedef'] ?? AppConstants.aylikHedefSecenekleri.first).toString(),
+      aylikHedef:
+          (json['aylikHedef'] ?? AppConstants.aylikHedefSecenekleri.first)
+              .toString(),
     );
   }
 
